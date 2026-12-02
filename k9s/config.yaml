@@ -34,8 +34,8 @@ k9s:
     showTime: false
   thresholds:
     cpu:
-      critical: 90
-      warn: 70
+      critical: 95
+      warn: 85
     memory:
-      critical: 90
-      warn: 70
+      critical: 95
+      warn: 85
