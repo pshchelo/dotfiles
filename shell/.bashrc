@@ -186,29 +186,6 @@ DOTFILES="${HOME}/dotfiles"
 # solarized scheme for Midnight Commander
 export MC_SKIN=${DOTFILES}/colors/mc-solarized.ini
 
-# Disable legacy TTY Software Flow Control
-stty -ixon
-# Use a vi-style line editing interface.
-#set -o vi
-
-function set_fancy_prompt {
-    if [ -x "$(command -v starship)" ]; then
-        eval "$(starship init bash)"
-    elif [ -f "${DOTFILES}/shell/bash_prompt.sh" ]; then
-        source "${DOTFILES}/shell/bash_prompt.sh"
-    fi
-}
-
-# Do not use custom prompt on local ssh connections
-self_tty=$(tty)
-host_from=$(w | grep "${self_tty:5}" | awk '{print $3}')
-case $host_from in
-    "localhost"|"::1"|"127.0.0.1")
-        : ;;
-    *)
-        set_fancy_prompt ;;
-esac
-
 if [ -x "$(command -v fzf)" ]; then
     eval "$(fzf --bash)"
 fi
@@ -240,3 +217,26 @@ function k8s-api-ip4 {
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+# Disable legacy TTY Software Flow Control
+stty -ixon
+# Use a vi-style line editing interface.
+#set -o vi
+
+function set_fancy_prompt {
+    if [ -x "$(command -v starship)" ]; then
+        eval "$(starship init bash)"
+        #echo "would've enabled starship"
+    elif [ -f "${DOTFILES}/shell/bash_prompt.sh" ]; then
+        source "${DOTFILES}/shell/bash_prompt.sh"
+    fi
+}
+# Do not use custom prompt on local ssh connections
+self_tty=$(tty)
+host_from=$(w | grep "${self_tty:5}" | awk '{print $3}')
+case $host_from in
+    "localhost"|"::1"|"127.0.0.1")
+        : ;;
+    *)
+        set_fancy_prompt ;;
+esac
