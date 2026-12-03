@@ -28,6 +28,8 @@ alias ttools='python -m testtools.run'
 
 # do not fail tox on missing interpreters
 alias stox='tox --skip-missing-interpreters'
+# shorthand for running tox with py312 as basepython if not set otherwise
+alias tox312='tox -x testenv.basepython=312'
 
 # silent ssh
 alias sssh="ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR"
