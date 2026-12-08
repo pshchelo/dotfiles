@@ -110,3 +110,29 @@ Use undocumented `COPYFILE_DISABLE` env var, e.g.
 ```
 COPYFILE_DISABLE=1 tar cf <archivename> ...
 ```
+
+# bypass Gatekeeper
+If app would not open with GUI message of the following sort:
+
+> macOS Cannot Verify That This App Is Free of Malware
+
+with only options "Done" and "Move to Bin" - this is MacOS complaining about
+non-signed app, which is pretty much standard for open-source apps and tools
+not installed from AppStore.
+
+This can be bypassed on per app basis.
+
+## GUI bypass
+After such warning opened, go to `System Settings` -> `Privacy and Securuty`,
+there now under `Securuty` and `Allow applications from` should be smth like
+
+> <app> was blocked to protect your Mac
+
+and `Open Anyway` button.
+
+## CLI
+run the following command (replace path to the app)
+```
+sudo xattr -rd com.apple.quarantine /Path/to/Your.app
+```
+By the way, `homebrew` is doing exactly that for all the things it installs.
