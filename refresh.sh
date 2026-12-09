@@ -45,14 +45,12 @@ update_git_repos() {
             echo -e "Updating ${GREEN}stackdev${NOC} repo..."
             git -C "${HOME}/stackdev" pull
         fi
-        if [ -d "$HOME/Documents/LogSeq" ]; then
-            echo -e "Updating ${GREEN}LogSeq${NOC} repo..."
-            git -C "$HOME/Documents/LogSeq" pull
-        fi
         if [ -d "$HOME/Documents/Noteriv" ]; then
-            for fldr in "$HOME/Documents/Noteriv"/*/ ; do
-                echo -e "Updating ${GREEN}${fldr}${NOC} repo..."
-                git -C "$fldr" pull
+            for item in "$HOME/Documents/Noteriv"/* ; do
+                if [ -d "$item" ]; then
+                    echo -e "Updating ${GREEN}${item//$HOME\/}${NOC} repo..."
+                    git -C "$item" pull
+                fi
             done
         fi
     fi
