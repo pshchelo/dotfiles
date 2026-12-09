@@ -52,3 +52,6 @@
 #
 ## grep for commit message text accross all branches
 # git log --all --grep <search>
+#
+## list all commits in 'next' that are missing from 'main'
+# git log --no-merges --left-right --cherry-pick --oneline main...next
