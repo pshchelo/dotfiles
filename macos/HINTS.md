@@ -105,11 +105,13 @@ sudo ln -s /opt/homebrew/Cellar/pcre/8.45/include/pcre.h /Library/Developer/Comm
 custom complex rule definitions are to be placed in
 `~/.config/karabiner/assets/complex_modifications/` folder.
 
-# Disable creating junk metadata files in archives
-Use undocumented `COPYFILE_DISABLE` env var, e.g.
-```
-COPYFILE_DISABLE=1 tar cf <archivename> ...
-```
+# Disable creating MacOs-specific metadata files and file attributes in archives
+
+- `tar --no-mac-metadata` (modern BSD tar), `--mac-metadata` for opposite effect
+- `tar --disable-copyfile` (undocumented in modern BSD tar, but still works)
+- `COPYFILE_DISABLE=1` env var (undocumented in modern BSD tar, but still works)
+
+`copyfile` is an Apple API for MacOS-specific extended metadata handling.
 
 # bypass Gatekeeper
 If app would not open with GUI message of the following sort:
