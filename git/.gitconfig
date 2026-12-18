@@ -30,15 +30,14 @@
     head = log --graph --oneline --decorate -5
     ss = status --short
     tox-rebase = rebase -x 'tox --skip-missing-interpreters' -i
+## list all commits in 'next' that are missing from 'main'
+    log-cp = log --no-merges --left-right --cherry-pick --oneline # main...next
     copenstack = "!f() { git clone https://opendev.org/openstack/$1 && git -C $1 review -s; }; f"
     cmcp = "!f() { git clone ssh://pshchelokovskyy@gerrit.mcp.mirantis.com:29418/$1; }; f"
     cfuel = "!f() { git clone ssh://pshchelo@review.fuel-infra.org:29418/$1; }; f"
     rmcp = "!f() { git -C $1 remote add -f mcp ssh://pshchelokovskyy@gerrit.mcp.mirantis.com:29418/packaging/sources/$1 ; }; f"
     rfuel = "!f() { git -C $1 remote add -f fuel ssh://pshchelo@review.fuel-infra.org:29418/openstack/$1 ; }; f"
-    review-caracal = review -r mcp mcp/caracal
     review-epoxy = review -r mcp mcp/epoxy
-    review-gazpacho = review -r mcp mcp/gazpacho
-    gazpacho-patches = review -r mcp mcp/gazpacho -t gazpacho-patches
 # Useful commands I always forget and google for
 # 
 ## list commits that are IN 'oldbranch' and NOT IN 'newbranch'
@@ -52,6 +51,3 @@
 #
 ## grep for commit message text accross all branches
 # git log --all --grep <search>
-#
-## list all commits in 'next' that are missing from 'main'
-# git log --no-merges --left-right --cherry-pick --oneline main...next
