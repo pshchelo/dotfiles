@@ -38,6 +38,9 @@
     rmcp = "!f() { git -C $1 remote add -f mcp ssh://pshchelokovskyy@gerrit.mcp.mirantis.com:29418/packaging/sources/$1 ; }; f"
     rfuel = "!f() { git -C $1 remote add -f fuel ssh://pshchelo@review.fuel-infra.org:29418/openstack/$1 ; }; f"
     review-epoxy = review -r mcp mcp/epoxy
+    review-epoxy-patch = review -r mcp mosk-26.2/epoxy
+    review-gazpacho = review -r mcp mcp/gazpacho
+    review-gazpacho-patch = review -r mcp mosk-26.2/gazpacho
 # Useful commands I always forget and google for
 # 
 ## list commits that are IN 'oldbranch' and NOT IN 'newbranch'
